@@ -39,19 +39,19 @@ const Volunteer = () => {
     }
   };
 
-  const handleRegister = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await registerUser(auth);
-      const message = typeof res.data === 'string' ? res.data : res.data?.message;
-      alert(typeof message === 'string' ? message : JSON.stringify(res.data, null, 2));
-      setTab('login');
-    } catch (error) {
-      console.error('Register Error:', error.response?.data || error.message);
-      const message = error.response?.data?.message;
-      alert(typeof message === 'string' ? message : 'Register Failed');
-    }
-  };
+  // const handleRegister = async (e) => {
+  //   e.preventDefault();
+  //   try {
+  //     const res = await registerUser(auth);
+  //     const message = typeof res.data === 'string' ? res.data : res.data?.message;
+  //     alert(typeof message === 'string' ? message : JSON.stringify(res.data, null, 2));
+  //     setTab('login');
+  //   } catch (error) {
+  //     console.error('Register Error:', error.response?.data || error.message);
+  //     const message = error.response?.data?.message;
+  //     alert(typeof message === 'string' ? message : 'Register Failed');
+  //   }
+  // };
 
   return (
     <div className="vol-page">
@@ -75,7 +75,7 @@ const Volunteer = () => {
         <div style={{display:'flex', gap:'8px', margin:'18px 0'}}>
           <button onClick={()=>setTab('volunteer')} className={`tab-btn ${tab==='volunteer'?'active':''}`}>Volunteer</button>
           <button onClick={()=>setTab('login')} className={`tab-btn ${tab==='login'?'active':''}`}>Login</button>
-          <button onClick={()=>setTab('register')} className={`tab-btn ${tab==='register'?'active':''}`}>Register</button>
+          {/* <button onClick={()=>setTab('register')} className={`tab-btn ${tab==='register'?'active':''}`}>Register</button> */}
         </div>
 
         {tab==='volunteer' && (
@@ -85,6 +85,7 @@ const Volunteer = () => {
             <div style={{display:'flex', gap:'10px', marginTop:'10px'}}>
               <div style={{flex:1}}><label className="label-text">Phone</label><input name="phone" value={volunteer.phone} onChange={onVolChange} placeholder="+91 ........" className="input-field" /></div>
               <div style={{flex:1}}><label className="label-text">Email</label><input name="email" value={volunteer.email} onChange={onVolChange} placeholder="your.email@example.com" className="input-field" /></div>
+              <div style={{flex:1}}><label className="label-text">Password</label><input name="password" type="password" onChange={onVolChange} className="input-field" placeholder='Set your password'/></div>
             </div>
             <div style={{display:'flex', gap:'10px', marginTop:'10px'}}>
               <div style={{flex:1}}><label className="label-text">Your City</label><input name="city" value={volunteer.city} onChange={onVolChange} className="input-field" /></div>
@@ -101,13 +102,13 @@ const Volunteer = () => {
 
         {tab==='login' && (
           <form onSubmit={handleLogin}>
-            <label className="label-text">Email</label><input name="email" onChange={onAuthChange} className="input-field" />
-            <div style={{marginTop:'10px'}}><label className="label-text">Password</label><input name="password" type="password" onChange={onAuthChange} className="input-field" /></div>
+            <label className="label-text">Email</label><input name="email" onChange={onAuthChange} className="input-field" placeholder='Enter your name' />
+            <div style={{marginTop:'10px'}}><label className="label-text">Password</label><input name="password" type="password" onChange={onAuthChange} className="input-field" placeholder='Enter correct password '/></div>
             <button type="submit" className="submit-btn">Login →</button>
           </form>
         )}
 
-        {tab==='register' && (
+        {/* {tab==='register' && (
           <form onSubmit={handleRegister}>
             <label className="label-text">Name</label><input name="name" onChange={onAuthChange} className="input-field" />
             <div style={{marginTop:'10px'}}><label className="label-text">Email</label><input name="email" onChange={onAuthChange} className="input-field" /></div>
@@ -115,7 +116,7 @@ const Volunteer = () => {
             <div style={{marginTop:'10px'}}><label className="label-text">Password</label><input name="password" type="password" onChange={onAuthChange} className="input-field" /></div>
             <button type="submit" className="submit-btn">Register →</button>
           </form>
-        )}
+        )} */}
       </div>
     </div>
   );

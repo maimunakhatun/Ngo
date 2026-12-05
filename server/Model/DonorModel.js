@@ -25,6 +25,12 @@ const donorSchema = new mongoose.Schema(
     pickupLocation: {
       type: String,
       required: true
+    },
+
+    status: {
+      type: String,
+      enum: ["Pending", "Accepted", "Completed"],
+      default: "Pending"
     }
   },
   {

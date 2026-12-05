@@ -1,131 +1,110 @@
+
 import React, { useState } from "react";
 import Logo from "../assets/logo.png";
 import { NavLink, Link } from "react-router-dom";
 
 const MenuBar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [show, setShow] = useState(false);
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setShow(false);
+  };
+
   return (
-    <div className="container-fluid header-menu">
-      <div className="row">
+    <header className="container-fluid header-menu">
+      <div className="row align-items-center">
 
         {/* Logo */}
-        <div className="col-md-2 col-lg-2">
+        <div className="col-8 col-md-2 col-lg-2">
           <div className="logo mt-2">
-            <img
-              src={Logo}
-              alt="Logo"
-              height="70px"
-              width="90px"
-            />
+            <img src={Logo} alt="Nourish Earth Logo" />
           </div>
         </div>
 
-        {/* Menu */}
-        <div className="col-md-8 col-lg-8">
+        {/* Mobile Toggle */}
+        <div className="col-4 mobile-toggle">
+          <button
+            className="navbar-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+          >
+            <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`}></i>
+          </button>
+        </div>
+
+        {/* Navigation */}
+        <div className={`col-md-8 col-lg-8 menu-column ${menuOpen ? "menu-open" : ""}`}>
           <div className="menu-area">
             <nav>
               <ul>
-
-                {/* Home */}
                 <li>
-                  <NavLink to="/" className="menutab">
+                  <NavLink to="/" className="menutab" onClick={closeMenu}>
                     HOME
                   </NavLink>
                 </li>
 
-                {/* About */}
                 <li>
-                  <NavLink to="/About" className="menutab">
+                  <NavLink to="/About" className="menutab" onClick={closeMenu}>
                     ABOUT US
                   </NavLink>
                 </li>
 
-                {/* How It Works */}
                 <li>
-                  <NavLink to="/Howitworks" className="menutab">
+                  <NavLink to="/Howitworks" className="menutab" onClick={closeMenu}>
                     HOW IT WORKS
                   </NavLink>
                 </li>
 
-                {/* Impact */}
                 <li>
-                  <NavLink to="/Impact" className="menutab">
+                  <NavLink to="/Impact" className="menutab" onClick={closeMenu}>
                     IMPACT
                   </NavLink>
                 </li>
 
-                {/* Get Involved Dropdown */}
-                <li
-                  className="dropdown-parent"
-                  style={{ position: "relative" }}
-                >
+                <li className="dropdown-parent">
                   <span
-                    className="menutab"
+                    className="menutab dropdown-trigger"
                     onClick={() => setShow(!show)}
-                    style={{ cursor: "pointer" }}
                   >
                     GET INVOLVED ▾
                   </span>
 
                   {show && (
-                    <div className="dropdown-menu">
-
-                      {/* Donor */}
-                      <Link
-                        to="/donor"
-                        className="dropdown-item"
-                        onClick={() => setShow(false)}
-                      >
+                    <div className="dropdown-menu show">
+                      <Link to="/donor" className="dropdown-item" onClick={closeMenu}>
                         As a Donor
                       </Link>
-
-                      {/* Member */}
-                      <Link
-                        to="/member"
-                        className="dropdown-item"
-                        onClick={() => setShow(false)}
-                      >
+                      <Link to="/member" className="dropdown-item" onClick={closeMenu}>
                         As a Member
                       </Link>
-
-                      {/* Volunteer */}
-                      <Link
-                        to="/volunteer"
-                        className="dropdown-item"
-                        onClick={() => setShow(false)}
-                      >
+                      <Link to="/volunteer" className="dropdown-item" onClick={closeMenu}>
                         As a Volunteer
                       </Link>
-
-                      {/* Admin */}
-                      <Link
-                        to="/admin"
-                        className="dropdown-item"
-                        onClick={() => setShow(false)}
-                      >
-                        As an Admin
-                      </Link>
-
                     </div>
                   )}
                 </li>
 
-                {/* Contact */}
                 <li>
-                  <NavLink to="/Contact" className="menutab">
+                  <NavLink to="/Contact" className="menutab" onClick={closeMenu}>
                     CONTACT US
                   </NavLink>
                 </li>
 
+                <li className="mobile-donate">
+                  <Link to="/donor" className="btn" onClick={closeMenu}>
+                    Donate <i className="fa-regular fa-heart"></i>
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
         </div>
 
-        {/* Donate Button */}
-        <div className="col-md-2 col-lg-2 col-sm-12 top-right mt-0"
-        style={{ position: "relative", top: "-10px" }}>
+        {/* Desktop Donate Button */}
+        <div className="col-md-2 col-lg-2 top-right desktop-donate">
           <Link to="/donor">
             <button type="button" className="btn">
               Donate <i className="fa-regular fa-heart"></i>
@@ -134,7 +113,7 @@ const MenuBar = () => {
         </div>
 
       </div>
-    </div>
+    </header>
   );
 };
 
